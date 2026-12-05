@@ -183,7 +183,7 @@ function App() {
   return (
     <main className="page-shell">
       <header className="topbar">
-        <a className="wordmark" href="/" aria-label="Logo Master home">
+        <a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Logo Master home">
           <span className="wordmark-mark">L<span>.</span></span>
           <span>LOGO MASTER</span>
         </a>
