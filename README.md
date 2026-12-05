@@ -17,3 +17,11 @@ Before each game, players enter a nickname and choose Easy, Medium, or Hard; Har
    ```
 
 The browser uses the publishable key to request logo images from `img.logo.dev`. Never put a Logo.dev API secret in a `VITE_` variable or browser code. If an API secret has been exposed, revoke it and create a replacement.
+
+## Deploy to GitHub Pages
+
+1. In the repository, open **Settings → Secrets and variables → Actions** and add a repository secret named `VITE_LOGO_DEV_TOKEN` with your Logo.dev publishable key. Do not use the API secret.
+2. Open **Settings → Pages** and set the source to **GitHub Actions**.
+3. Push to `main` to deploy automatically, or run the **Deploy to GitHub Pages** workflow manually.
+
+The site will be available at `https://polszstack.github.io/Logo-Master/` after the workflow succeeds.
