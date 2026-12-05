@@ -64,7 +64,7 @@ const DIFFICULTIES = {
 };
 
 const ROUND_TIME_LIMIT = 20;
-const token = import.meta.env.VITE_LOGO_DEV_TOKEN;
+const token = import.meta.env.VITE_LOGO_DEV_TOKEN || 'pk_DNBCir7HSGKFBkFCMlvCxA';
 
 function normalize(value) {
   return value
