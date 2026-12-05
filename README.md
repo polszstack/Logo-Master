@@ -21,7 +21,7 @@ The browser uses the publishable key to request logo images from `img.logo.dev`.
 ## Deploy to GitHub Pages
 
 1. In the repository, open **Settings → Secrets and variables → Actions** and add a repository secret named `VITE_LOGO_DEV_TOKEN` with your Logo.dev publishable key. Do not use the API secret.
-2. Open **Settings → Pages** and set the source to **GitHub Actions**.
+2. Open **Settings → Pages** and set the source to **GitHub Actions** (not **Deploy from a branch**).
 3. Push to `main` to deploy automatically, or run the **Deploy to GitHub Pages** workflow manually.
 
 The site will be available at `https://polszstack.github.io/Logo-Master/` after the workflow succeeds.
