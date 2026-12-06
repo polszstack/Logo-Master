@@ -66,6 +66,44 @@ const DIFFICULTIES = {
 const ROUND_TIME_LIMIT = 20;
 const token = import.meta.env.VITE_LOGO_DEV_TOKEN || 'pk_DNBCir7HSGKFBkFCMlvCxA';
 
+let audioContext;
+
+function getAudioContext() {
+  if (!audioContext) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (AudioContext) audioContext = new AudioContext();
+  }
+  if (audioContext?.state === 'suspended') audioContext.resume();
+  return audioContext;
+}
+
+function playTone(frequency, start, duration, type = 'sine', gainAmount = 0.08) {
+  const context = getAudioContext();
+  if (!context) return;
+
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(frequency, context.currentTime + start);
+  gain.gain.setValueAtTime(gainAmount, context.currentTime + start);
+  gain.gain.exponentialRampToValueAtTime(0.001, context.currentTime + start + duration);
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+  oscillator.start(context.currentTime + start);
+  oscillator.stop(context.currentTime + start + duration);
+}
+
+function playCorrectSound() {
+  playTone(523.25, 0, 0.12);
+  playTone(659.25, 0.11, 0.12);
+  playTone(783.99, 0.22, 0.22);
+}
+
+function playWrongSound() {
+  playTone(220, 0, 0.16, 'triangle', 0.09);
+  playTone(174.61, 0.14, 0.24, 'triangle', 0.08);
+}
+
 function normalize(value) {
   return value
     .normalize('NFD')
@@ -115,11 +153,13 @@ function App() {
 
     setStreak(0);
     setMessage(`Time’s up — it was ${current.name}.`);
+    playWrongSound();
     setStatus('timedOut');
   }, [current, finished, started, status, timeLeft]);
 
   function startGame(event) {
     event.preventDefault();
+    getAudioContext();
     const selectedBrands = [...DIFFICULTIES[difficulty].brands];
     for (let i = selectedBrands.length - 1; i > 0; i -= 1) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -151,10 +191,12 @@ function App() {
       setScore((value) => value + 1);
       setStreak((value) => value + 1);
       setMessage('That’s the one. Nice work!');
+      playCorrectSound();
       setStatus('correct');
     } else {
       setStreak(0);
       setMessage(`Not quite — it was ${current.name}.`);
+      playWrongSound();
       setStatus('missed');
     }
   }
@@ -173,6 +215,7 @@ function App() {
     if (status !== 'playing' || timeLeft === 0) return;
     setStreak(0);
     setMessage(`It was ${current.name}.`);
+    playWrongSound();
     setStatus('missed');
   }
 
